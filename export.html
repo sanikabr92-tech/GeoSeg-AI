@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Export Geospatial Data | GeoSeg AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="export-body">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="export-navbar">
+
+
+    <a href="index.html"
+       class="logo">
+
+        <span class="logo-mark">◈</span>
+
+        GeoSeg <span class="logo-ai">AI</span>
+
+    </a>
+
+
+    <nav class="export-nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="map.html">
+            Map
+        </a>
+
+        <a href="analysis.html">
+            Analysis
+        </a>
+
+        <a href="results.html">
+            Results
+        </a>
+
+    </nav>
+
+
+    <div class="export-nav-status">
+
+        <span></span>
+
+        READY TO EXPORT
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN EXPORT PAGE
+===================================================== -->
+
+<main class="export-page">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================= -->
+
+    <section class="export-heading">
+
+        <div class="section-label">
+            STEP 04 / GEOSPATIAL EXPORT
+        </div>
+
+
+        <h1>
+
+            Export your
+            <span>geospatial features.</span>
+
+        </h1>
+
+
+        <p>
+
+            Export the detected geographic features
+            as GIS-compatible files for further
+            analysis and visualization.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         EXPORT SUMMARY
+    ================================================= -->
+
+    <section class="export-summary">
+
+
+        <div class="summary-card">
+
+
+            <span class="summary-label">
+                SOURCE LAYER
+            </span>
+
+
+            <strong id="sourceLayer">
+                Loading...
+            </strong>
+
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+
+            <span class="summary-label">
+                CRS
+            </span>
+
+
+            <strong>
+                EPSG:4326
+            </strong>
+
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+
+            <span class="summary-label">
+                FEATURE CLASSES
+            </span>
+
+
+            <strong id="classCount">
+                4
+            </strong>
+
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+
+            <span class="summary-label">
+                EXPORT STATUS
+            </span>
+
+
+            <strong
+                class="ready-text">
+
+                Ready
+
+            </strong>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         EXPORT CONTENT
+    ================================================= -->
+
+    <section class="export-content">
+
+
+        <!-- =============================================
+             INDIVIDUAL CLASS EXPORT
+        ============================================== -->
+
+        <div class="export-card">
+
+
+            <div class="export-card-header">
+
+
+                <div>
+
+                    <span class="panel-label">
+                        INDIVIDUAL LAYERS
+                    </span>
+
+                    <h2>
+                        Export by class
+                    </h2>
+
+                    <p>
+                        Download each detected class
+                        as a separate geospatial layer.
+                    </p>
+
+                </div>
+
+
+                <div class="export-icon">
+                    ↓
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BUILDINGS -->
+
+            <div class="export-layer-row">
+
+
+                <div class="layer-color building-color">
+                </div>
+
+
+                <div class="export-layer-info">
+
+                    <strong>
+                        Buildings
+                    </strong>
+
+                    <small>
+                        Buildings.geojson
+                    </small>
+
+                </div>
+
+
+                <span
+                    class="feature-number"
+                    id="buildingFeatures">
+
+                    —
+
+                </span>
+
+
+                <button
+                    class="download-btn"
+                    data-class="buildings"
+                    data-format="geojson"
+                    type="button">
+
+                    GeoJSON ↓
+
+                </button>
+
+
+                <button
+                    class="download-btn kml"
+                    data-class="buildings"
+                    data-format="kml"
+                    type="button">
+
+                    KML ↓
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- ROADS -->
+
+            <div class="export-layer-row">
+
+
+                <div class="layer-color road-color">
+                </div>
+
+
+                <div class="export-layer-info">
+
+                    <strong>
+                        Roads
+                    </strong>
+
+                    <small>
+                        Roads.geojson
+                    </small>
+
+                </div>
+
+
+                <span
+                    class="feature-number"
+                    id="roadFeatures">
+
+                    —
+
+                </span>
+
+
+                <button
+                    class="download-btn"
+                    data-class="roads"
+                    data-format="geojson"
+                    type="button">
+
+                    GeoJSON ↓
+
+                </button>
+
+
+                <button
+                    class="download-btn kml"
+                    data-class="roads"
+                    data-format="kml"
+                    type="button">
+
+                    KML ↓
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- WATER -->
+
+            <div class="export-layer-row">
+
+
+                <div class="layer-color water-color">
+                </div>
+
+
+                <div class="export-layer-info">
+
+                    <strong>
+                        Water
+                    </strong>
+
+                    <small>
+                        Water.geojson
+                    </small>
+
+                </div>
+
+
+                <span
+                    class="feature-number"
+                    id="waterFeatures">
+
+                    —
+
+                </span>
+
+
+                <button
+                    class="download-btn"
+                    data-class="water"
+                    data-format="geojson"
+                    type="button">
+
+                    GeoJSON ↓
+
+                </button>
+
+
+                <button
+                    class="download-btn kml"
+                    data-class="water"
+                    data-format="kml"
+                    type="button">
+
+                    KML ↓
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- VEGETATION -->
+
+            <div class="export-layer-row">
+
+
+                <div
+                    class="layer-color vegetation-color">
+                </div>
+
+
+                <div class="export-layer-info">
+
+                    <strong>
+                        Vegetation
+                    </strong>
+
+                    <small>
+                        Vegetation.geojson
+                    </small>
+
+                </div>
+
+
+                <span
+                    class="feature-number"
+                    id="vegetationFeatures">
+
+                    —
+
+                </span>
+
+
+                <button
+                    class="download-btn"
+                    data-class="vegetation"
+                    data-format="geojson"
+                    type="button">
+
+                    GeoJSON ↓
+
+                </button>
+
+
+                <button
+                    class="download-btn kml"
+                    data-class="vegetation"
+                    data-format="kml"
+                    type="button">
+
+                    KML ↓
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             ALL FEATURES
+        ============================================== -->
+
+        <div class="export-all-card">
+
+
+            <div class="all-export-icon">
+                ◈
+            </div>
+
+
+            <div class="all-export-text">
+
+                <span class="panel-label">
+                    COMPLETE DATASET
+                </span>
+
+
+                <h2>
+                    Export all features together
+                </h2>
+
+
+                <p>
+
+                    Combine Buildings, Roads, Water
+                    and Vegetation into a single
+                    FeatureCollection.
+
+                </p>
+
+            </div>
+
+
+            <div class="all-export-buttons">
+
+
+                <button
+                    id="exportAllGeoJSON"
+                    class="all-export-btn"
+                    type="button">
+
+                    Export All as GeoJSON
+
+                    <span>
+                        ↓
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="exportAllKML"
+                    class="all-export-btn secondary"
+                    type="button">
+
+                    Export All as KML
+
+                    <span>
+                        ↓
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             FORMAT INFORMATION
+        ============================================== -->
+
+        <div class="format-information">
+
+
+            <div class="format-item">
+
+
+                <div class="format-symbol">
+                    G
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        GeoJSON
+                    </strong>
+
+                    <p>
+
+                        Standard JSON-based
+                        geographic data format
+                        suitable for WebGIS applications.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="format-item">
+
+
+                <div class="format-symbol">
+                    K
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        KML
+                    </strong>
+
+                    <p>
+
+                        Geographic markup format
+                        compatible with common
+                        mapping and Earth visualization tools.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             EXPORT SETTINGS
+        ============================================== -->
+
+        <div class="export-settings">
+
+
+            <div class="settings-header">
+
+                <span class="panel-label">
+                    EXPORT SETTINGS
+                </span>
+
+                <span class="settings-note">
+                    Geographic coordinates preserved
+                </span>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+
+                <div class="setting-row">
+
+                    <span>
+                        Coordinate Reference System
+                    </span>
+
+                    <strong>
+                        EPSG:4326
+                    </strong>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <span>
+                        Geometry
+                    </span>
+
+                    <strong>
+                        Polygon
+                    </strong>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <span>
+                        Properties
+                    </span>
+
+                    <strong>
+                        Class + Area
+                    </strong>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <span>
+                        Coordinate system
+                    </span>
+
+                    <strong>
+                        WGS 84
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   READ SAVED DATA
+===================================================== */
+
+const savedLayer =
+    localStorage.getItem(
+        "geoseg_selected_layer"
+    );
+
+
+const savedClasses =
+    localStorage.getItem(
+        "geoseg_selected_classes"
+    );
+
+
+
+/* =====================================================
+   DISPLAY SOURCE LAYER
+===================================================== */
+
+if (savedLayer) {
+
+    const layer =
+        JSON.parse(savedLayer);
+
+
+    document.getElementById(
+        "sourceLayer"
+    ).textContent =
+        layer.title;
+
+}
+
+
+
+/* =====================================================
+   SELECTED CLASSES
+===================================================== */
+
+let selectedClasses = [
+    "buildings",
+    "roads",
+    "water",
+    "vegetation"
+];
+
+
+if (savedClasses) {
+
+    try {
+
+        selectedClasses =
+            JSON.parse(
+                savedClasses
+            );
+
+    }
+
+    catch (error) {
+
+        console.log(
+            "Could not read selected classes."
+        );
+
+    }
+
+}
+
+
+document.getElementById(
+    "classCount"
+).textContent =
+    selectedClasses.length;
+
+
+
+/* =====================================================
+   FILE NAME FUNCTION
+===================================================== */
+
+function getFileName(
+    className,
+    format
+) {
+
+
+    const name =
+        className
+            .charAt(0)
+            .toUpperCase() +
+        className.slice(1);
+
+
+    if (
+        format === "geojson"
+    ) {
+
+        return name +
+            ".geojson";
+
+    }
+
+
+    return name +
+        ".kml";
+
+}
+
+
+
+/* =====================================================
+   PLACEHOLDER EXPORT
+===================================================== */
+
+/*
+    IMPORTANT:
+
+    These buttons are intentionally
+    connected to a placeholder until
+    our AI segmentation mask has been
+    converted into actual polygons.
+
+    We will replace this function with
+    the real GeoJSON/KML generator.
+*/
+
+
+function exportFeature(
+    className,
+    format
+) {
+
+
+    const fileName =
+        getFileName(
+            className,
+            format
+        );
+
+
+    alert(
+
+        fileName +
+        "\n\n" +
+        "Actual feature export will be enabled " +
+        "after segmentation and polygonization."
+
+    );
+
+}
+
+
+
+/* =====================================================
+   INDIVIDUAL DOWNLOAD BUTTONS
+===================================================== */
+
+const downloadButtons =
+    document.querySelectorAll(
+        ".download-btn"
+    );
+
+
+downloadButtons.forEach(
+    function(button) {
+
+
+        button.addEventListener(
+            "click",
+            function() {
+
+
+                const className =
+                    button.dataset.class;
+
+
+                const format =
+                    button.dataset.format;
+
+
+                exportFeature(
+                    className,
+                    format
+                );
+
+            }
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   ALL GEOJSON
+===================================================== */
+
+document.getElementById(
+    "exportAllGeoJSON"
+).addEventListener(
+    "click",
+    function() {
+
+
+        alert(
+
+            "All_Features.geojson\n\n" +
+            "This will contain Buildings, Roads, " +
+            "Water and Vegetation in one " +
+            "GeoJSON FeatureCollection."
+
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   ALL KML
+===================================================== */
+
+document.getElementById(
+    "exportAllKML"
+).addEventListener(
+    "click",
+    function() {
+
+
+        alert(
+
+            "All_Features.kml\n\n" +
+            "This will contain all detected " +
+            "feature classes in one KML file."
+
+        );
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

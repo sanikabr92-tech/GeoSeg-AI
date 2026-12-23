@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Segmentation Results | GeoSeg AI</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body class="results-body">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="results-navbar">
+
+    <a href="index.html"
+       class="logo">
+
+        <span class="logo-mark">◈</span>
+
+        GeoSeg <span class="logo-ai">AI</span>
+
+    </a>
+
+
+    <div class="results-nav-center">
+
+        <span class="results-status">
+
+            <span class="status-dot"></span>
+
+            ANALYSIS RESULTS
+
+        </span>
+
+        <span class="nav-divider"></span>
+
+        <span id="resultLayerName">
+            Loading...
+        </span>
+
+    </div>
+
+
+    <div class="results-nav-actions">
+
+        <a href="map.html"
+           class="results-nav-btn">
+
+            ← Map
+
+        </a>
+
+
+        <a href="analysis.html"
+           class="results-nav-btn">
+
+            Analysis
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN RESULTS WORKSPACE
+===================================================== -->
+
+<main class="results-page">
+
+
+    <!-- =================================================
+         LEFT: RESULT VIEWER
+    ================================================= -->
+
+    <section class="result-viewer">
+
+
+        <div class="viewer-header">
+
+            <div>
+
+                <span class="panel-label">
+                    SEGMENTATION OUTPUT
+                </span>
+
+                <h1>
+                    Geographic Feature Map
+                </h1>
+
+            </div>
+
+
+            <div
+                class="inference-status"
+                id="inferenceStatus">
+
+                <span></span>
+
+                Waiting for AI
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             VISUALIZATION
+        ================================================= -->
+
+        <div class="result-map">
+
+
+            <!-- ORIGINAL IMAGE -->
+
+            <div
+                class="original-image"
+                id="originalImageContainer">
+
+                <img
+                    id="originalImage"
+                    alt="Original WMS imagery"
+                >
+
+            </div>
+
+
+
+            <!-- AI SEGMENTATION -->
+
+            <div
+                class="segmentation-overlay"
+                id="segmentationOverlay">
+
+                <img
+                    id="segmentationImage"
+                    alt="AI Segmentation Result"
+                    style="
+                        width:100%;
+                        height:100%;
+                        object-fit:cover;
+                        display:none;
+                    "
+                >
+
+
+                <div
+                    class="segmentation-placeholder"
+                    id="segmentationPlaceholder">
+
+                    <div class="ai-icon">
+                        ✦
+                    </div>
+
+                    <strong id="segmentationTitle">
+                        Preparing AI Analysis
+                    </strong>
+
+                    <small id="segmentationMessage">
+                        AI output will appear here
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- IMAGE LABEL -->
+
+            <div class="viewer-label">
+
+                <span id="viewerMode">
+                    ORIGINAL WMS IMAGE
+                </span>
+
+            </div>
+
+
+
+            <!-- PROCESSING INDICATOR -->
+
+            <div
+                class="processing-overlay"
+                id="processingOverlay">
+
+                <div class="processing-box">
+
+                    <div class="processing-spinner"></div>
+
+                    <strong>
+                        Running segmentation
+                    </strong>
+
+                    <small id="processingText">
+                        Processing imagery locally...
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             VIEW CONTROLS
+        ================================================= -->
+
+        <div class="viewer-controls">
+
+
+            <button
+                class="view-btn active"
+                id="originalView"
+                type="button">
+
+                Original
+
+            </button>
+
+
+            <button
+                class="view-btn"
+                id="segmentationView"
+                type="button">
+
+                Segmentation
+
+            </button>
+
+
+            <button
+                class="view-btn"
+                id="overlayView"
+                type="button">
+
+                Overlay
+
+            </button>
+
+
+            <div class="viewer-divider"></div>
+
+
+            <div class="opacity-control">
+
+                <span>
+                    Overlay
+                </span>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="65"
+                    id="overlayOpacity">
+
+                <strong id="overlayOpacityValue">
+                    65%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT: RESULTS PANEL
+    ================================================= -->
+
+    <aside class="results-panel">
+
+
+        <!-- HEADER -->
+
+        <div class="results-panel-header">
+
+            <span class="panel-label">
+                DETECTED FEATURES
+            </span>
+
+            <h2>
+                Classes
+            </h2>
+
+            <p>
+                Select the feature classes
+                you want to inspect or export.
+            </p>
+
+        </div>
+
+
+
+        <!-- FEATURE CLASSES -->
+
+        <div class="feature-list">
+
+
+            <!-- BUILDINGS -->
+
+            <label class="feature-card">
+
+                <input
+                    type="checkbox"
+                    class="feature-checkbox"
+                    value="buildings"
+                    checked>
+
+                <span class="feature-check"></span>
+
+                <span
+                    class="feature-color building-color">
+                </span>
+
+                <span class="feature-info">
+
+                    <strong>
+                        Buildings
+                    </strong>
+
+                    <small>
+                        Built-up structures
+                    </small>
+
+                </span>
+
+                <span
+                    class="feature-count"
+                    id="buildingCount">
+
+                    —
+
+                </span>
+
+            </label>
+
+
+
+            <!-- ROADS -->
+
+            <label class="feature-card">
+
+                <input
+                    type="checkbox"
+                    class="feature-checkbox"
+                    value="roads"
+                    checked>
+
+                <span class="feature-check"></span>
+
+                <span
+                    class="feature-color road-color">
+                </span>
+
+                <span class="feature-info">
+
+                    <strong>
+                        Roads
+                    </strong>
+
+                    <small>
+                        Transportation network
+                    </small>
+
+                </span>
+
+                <span
+                    class="feature-count"
+                    id="roadCount">
+
+                    —
+
+                </span>
+
+            </label>
+
+
+
+            <!-- WATER -->
+
+            <label class="feature-card">
+
+                <input
+                    type="checkbox"
+                    class="feature-checkbox"
+                    value="water"
+                    checked>
+
+                <span class="feature-check"></span>
+
+                <span
+                    class="feature-color water-color">
+                </span>
+
+                <span class="feature-info">
+
+                    <strong>
+                        Water
+                    </strong>
+
+                    <small>
+                        Rivers and water bodies
+                    </small>
+
+                </span>
+
+                <span
+                    class="feature-count"
+                    id="waterCount">
+
+                    —
+
+                </span>
+
+            </label>
+
+
+
+            <!-- VEGETATION -->
+
+            <label class="feature-card">
+
+                <input
+                    type="checkbox"
+                    class="feature-checkbox"
+                    value="vegetation"
+                    checked>
+
+                <span class="feature-check"></span>
+
+                <span
+                    class="feature-color vegetation-color">
+                </span>
+
+                <span class="feature-info">
+
+                    <strong>
+                        Vegetation
+                    </strong>
+
+                    <small>
+                        Vegetated areas
+                    </small>
+
+                </span>
+
+                <span
+                    class="feature-count"
+                    id="vegetationCount">
+
+                    —
+
+                </span>
+
+            </label>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             LEGEND
+        ================================================= -->
+
+        <div class="legend-section">
+
+            <span class="panel-label">
+                LEGEND
+            </span>
+
+
+            <div class="legend-list">
+
+                <div class="legend-item">
+
+                    <span class="legend-color building-color"></span>
+
+                    <span>
+                        Buildings
+                    </span>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-color road-color"></span>
+
+                    <span>
+                        Roads
+                    </span>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-color water-color"></span>
+
+                    <span>
+                        Water
+                    </span>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-color vegetation-color"></span>
+
+                    <span>
+                        Vegetation
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <div class="statistics-section">
+
+            <span class="panel-label">
+                ANALYSIS STATISTICS
+            </span>
+
+
+            <div class="statistics-grid">
+
+
+                <div class="stat-card">
+
+                    <small>
+                        IMAGE
+                    </small>
+
+                    <strong>
+                        1024 × 1024
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <small>
+                        PROCESSING
+                    </small>
+
+                    <strong id="processingTime">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <small>
+                        FEATURES
+                    </small>
+
+                    <strong id="totalFeatures">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <small>
+                        DEVICE
+                    </small>
+
+                    <strong id="deviceType">
+                        Local
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXPORT
+        ================================================= -->
+
+        <div class="export-section">
+
+            <span class="panel-label">
+                EXPORT RESULTS
+            </span>
+
+            <p>
+                Export all detected classes or
+                individual feature layers.
+            </p>
+
+
+            <div class="export-buttons">
+
+                <button
+                    class="export-btn"
+                    id="exportAll"
+                    type="button">
+
+                    <span>
+                        ↓
+                    </span>
+
+                    Export All Features
+
+                </button>
+
+
+                <button
+                    class="export-btn secondary"
+                    id="exportSelected"
+                    type="button">
+
+                    Export Selected Classes
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+</main>
+
+
+
+<script>
+
+
+/* =====================================================
+   GET SAVED DATA
+===================================================== */
+
+const savedWMS =
+    localStorage.getItem(
+        "geoseg_wms"
+    );
+
+
+const savedLayer =
+    localStorage.getItem(
+        "geoseg_selected_layer"
+    );
+
+
+const savedImage =
+    localStorage.getItem(
+        "geoseg_analysis_image"
+    );
+
+
+
+/* =====================================================
+   CHECK DATA
+===================================================== */
+
+if (
+    !savedWMS ||
+    !savedLayer
+) {
+
+    alert(
+        "Analysis information was not found."
+    );
+
+    window.location.href =
+        "map.html";
+
+}
+
+
+
+/* =====================================================
+   PARSE DATA
+===================================================== */
+
+const wmsData =
+    JSON.parse(savedWMS);
+
+
+const selectedLayer =
+    JSON.parse(savedLayer);
+
+
+
+/* =====================================================
+   UPDATE LAYER NAME
+===================================================== */
+
+document.getElementById(
+    "resultLayerName"
+).textContent =
+    selectedLayer.title || "Selected Layer";
+
+
+
+/* =====================================================
+   ORIGINAL WMS IMAGE
+===================================================== */
+
+const originalImage =
+    document.getElementById(
+        "originalImage"
+    );
+
+
+if (savedImage) {
+
+    originalImage.src =
+        savedImage;
+
+}
+
+
+
+/* =====================================================
+   AI ELEMENTS
+===================================================== */
+
+const segmentationImage =
+    document.getElementById(
+        "segmentationImage"
+    );
+
+
+const segmentationPlaceholder =
+    document.getElementById(
+        "segmentationPlaceholder"
+    );
+
+
+const segmentationTitle =
+    document.getElementById(
+        "segmentationTitle"
+    );
+
+
+const segmentationMessage =
+    document.getElementById(
+        "segmentationMessage"
+    );
+
+
+const inferenceStatus =
+    document.getElementById(
+        "inferenceStatus"
+    );
+
+
+const processingOverlay =
+    document.getElementById(
+        "processingOverlay"
+    );
+
+
+const processingText =
+    document.getElementById(
+        "processingText"
+    );
+
+
+const processingTime =
+    document.getElementById(
+        "processingTime"
+    );
+
+
+
+/* =====================================================
+   START AI SEGMENTATION
+===================================================== */
+
+async function runAISegmentation() {
+
+    console.log(
+        "Starting AI segmentation..."
+    );
+
+
+    const startTime =
+        performance.now();
+
+
+    inferenceStatus.innerHTML =
+        "<span></span> Running AI";
+
+
+    processingOverlay.style.display =
+        "flex";
+
+
+    processingText.textContent =
+        "Running AI segmentation model...";
+
+
+    segmentationTitle.textContent =
+        "Running AI Segmentation";
+
+
+    segmentationMessage.textContent =
+        "Please wait while the model processes the image.";
+
+
+    segmentationImage.style.display =
+        "none";
+
+
+    segmentationPlaceholder.style.display =
+        "flex";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/segment",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "Segmentation response:",
+            data
+        );
+
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+
+            throw new Error(
+                data.error ||
+                "AI segmentation failed"
+            );
+
+        }
+
+
+        /* -----------------------------------------
+           PROCESSING TIME
+        ----------------------------------------- */
+
+        const endTime =
+            performance.now();
+
+
+        const seconds =
+            (
+                (endTime - startTime)
+                / 1000
+            ).toFixed(2);
+
+
+        processingTime.textContent =
+            seconds + " sec";
+
+
+
+        /* -----------------------------------------
+           LOAD SEGMENTATION IMAGE
+        ----------------------------------------- */
+
+        processingText.textContent =
+            "Loading AI segmentation result...";
+
+
+        const resultURL =
+            data.result +
+            "?t=" +
+            Date.now();
+
+
+        segmentationImage.onload =
+            function() {
+
+                segmentationImage.style.display =
+                    "block";
+
+
+                segmentationPlaceholder.style.display =
+                    "none";
+
+
+                processingOverlay.style.display =
+                    "none";
+
+
+                inferenceStatus.innerHTML =
+                    "<span></span> AI Analysis Complete";
+
+
+                console.log(
+                    "AI segmentation image loaded successfully."
+                );
+
+            };
+
+
+        segmentationImage.onerror =
+            function() {
+
+                processingOverlay.style.display =
+                    "none";
+
+
+                inferenceStatus.innerHTML =
+                    "<span></span> Image Load Error";
+
+
+                segmentationTitle.textContent =
+                    "Result Image Error";
+
+
+                segmentationMessage.textContent =
+                    "The AI completed, but the result image could not be loaded.";
+
+
+                segmentationPlaceholder.style.display =
+                    "flex";
+
+
+                console.error(
+                    "Could not load:",
+                    resultURL
+                );
+
+            };
+
+
+        segmentationImage.src =
+            resultURL;
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "AI segmentation error:",
+            error
+        );
+
+
+        processingOverlay.style.display =
+            "none";
+
+
+        inferenceStatus.innerHTML =
+            "<span></span> AI Error";
+
+
+        segmentationTitle.textContent =
+            "AI Segmentation Failed";
+
+
+        segmentationMessage.textContent =
+            error.message;
+
+
+        segmentationPlaceholder.style.display =
+            "flex";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   VIEW CONTROLS
+===================================================== */
+
+const originalView =
+    document.getElementById(
+        "originalView"
+    );
+
+
+const segmentationView =
+    document.getElementById(
+        "segmentationView"
+    );
+
+
+const overlayView =
+    document.getElementById(
+        "overlayView"
+    );
+
+
+const originalContainer =
+    document.getElementById(
+        "originalImageContainer"
+    );
+
+
+const segmentationOverlay =
+    document.getElementById(
+        "segmentationOverlay"
+    );
+
+
+const viewerMode =
+    document.getElementById(
+        "viewerMode"
+    );
+
+
+
+function setView(mode) {
+
+
+    originalView.classList.remove(
+        "active"
+    );
+
+
+    segmentationView.classList.remove(
+        "active"
+    );
+
+
+    overlayView.classList.remove(
+        "active"
+    );
+
+
+    originalContainer.style.opacity =
+        "1";
+
+
+    segmentationOverlay.style.opacity =
+        "0";
+
+
+    if (
+        mode === "original"
+    ) {
+
+        originalView.classList.add(
+            "active"
+        );
+
+
+        viewerMode.textContent =
+            "ORIGINAL WMS IMAGE";
+
+    }
+
+
+    else if (
+        mode === "segmentation"
+    ) {
+
+        segmentationView.classList.add(
+            "active"
+        );
+
+
+        originalContainer.style.opacity =
+            "0";
+
+
+        segmentationOverlay.style.opacity =
+            "1";
+
+
+        viewerMode.textContent =
+            "AI SEGMENTATION";
+
+    }
+
+
+    else {
+
+        overlayView.classList.add(
+            "active"
+        );
+
+
+        originalContainer.style.opacity =
+            "1";
+
+
+        segmentationOverlay.style.opacity =
+            "0.65";
+
+
+        viewerMode.textContent =
+            "SEGMENTATION OVERLAY";
+
+    }
+
+}
+
+
+
+/* =====================================================
+   VIEW BUTTON EVENTS
+===================================================== */
+
+originalView.addEventListener(
+    "click",
+    function() {
+
+        setView(
+            "original"
+        );
+
+    }
+);
+
+
+segmentationView.addEventListener(
+    "click",
+    function() {
+
+        setView(
+            "segmentation"
+        );
+
+    }
+);
+
+
+overlayView.addEventListener(
+    "click",
+    function() {
+
+        setView(
+            "overlay"
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   OVERLAY OPACITY
+===================================================== */
+
+const opacitySlider =
+    document.getElementById(
+        "overlayOpacity"
+    );
+
+
+const opacityValue =
+    document.getElementById(
+        "overlayOpacityValue"
+    );
+
+
+opacitySlider.addEventListener(
+    "input",
+    function() {
+
+        const value =
+            Number(
+                opacitySlider.value
+            );
+
+
+        segmentationOverlay.style.opacity =
+            value / 100;
+
+
+        opacityValue.textContent =
+            value + "%";
+
+    }
+);
+
+
+
+/* =====================================================
+   FEATURE SELECTION
+===================================================== */
+
+const featureCheckboxes =
+    document.querySelectorAll(
+        ".feature-checkbox"
+    );
+
+
+featureCheckboxes.forEach(
+    function(checkbox) {
+
+        checkbox.addEventListener(
+            "change",
+            function() {
+
+                updateSelection();
+
+            }
+        );
+
+    }
+);
+
+
+
+function updateSelection() {
+
+    const selected = [];
+
+
+    featureCheckboxes.forEach(
+        function(checkbox) {
+
+            if (
+                checkbox.checked
+            ) {
+
+                selected.push(
+                    checkbox.value
+                );
+
+            }
+
+        }
+    );
+
+
+    localStorage.setItem(
+        "geoseg_selected_classes",
+        JSON.stringify(
+            selected
+        )
+    );
+
+}
+
+
+updateSelection();
+
+
+
+/* =====================================================
+   EXPORT ALL
+===================================================== */
+
+document.getElementById(
+    "exportAll"
+).addEventListener(
+    "click",
+    function() {
+
+        alert(
+            "GeoJSON export will be enabled after polygonization is connected."
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   EXPORT SELECTED
+===================================================== */
+
+document.getElementById(
+    "exportSelected"
+).addEventListener(
+    "click",
+    function() {
+
+        const selected =
+            JSON.parse(
+
+                localStorage.getItem(
+                    "geoseg_selected_classes"
+                )
+
+            ) || [];
+
+
+        if (
+            selected.length === 0
+        ) {
+
+            alert(
+                "Please select at least one feature class."
+            );
+
+            return;
+
+        }
+
+
+        alert(
+            "Selected class export will be enabled after polygonization is connected."
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   INITIAL VIEW
+===================================================== */
+
+setView(
+    "original"
+);
+
+
+
+/* =====================================================
+   START AI AUTOMATICALLY
+===================================================== */
+
+runAISegmentation();
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect WMS | GeoSeg AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-mark">◈</span>
+
+        GeoSeg <span class="logo-ai">AI</span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="index.html#features">Features</a>
+
+        <a href="index.html#about">About</a>
+
+    </nav>
+
+
+    <a href="map.html" class="nav-cta">
+
+        Start Analysis
+
+        <span>→</span>
+
+    </a>
+
+</header>
+
+
+
+<!-- =====================================================
+     WMS PAGE
+===================================================== -->
+
+<main class="wms-page">
+
+
+    <!-- =================================================
+         LEFT SIDE
+    ================================================= -->
+
+    <section class="wms-intro">
+
+        <div class="section-label">
+            STEP 01 / DATA SOURCE
+        </div>
+
+
+        <h1>
+
+            Connect your
+            <span>geospatial data.</span>
+
+        </h1>
+
+
+        <p>
+
+            Connect to an OGC Web Map Service
+            to access geospatial imagery and
+            map layers for analysis.
+
+        </p>
+
+
+
+        <!-- CONNECTION FLOW -->
+
+        <div class="wms-flow">
+
+
+            <div class="flow-item">
+
+                <span class="flow-number">
+                    01
+                </span>
+
+                <div>
+
+                    <strong>
+                        Connect
+                    </strong>
+
+                    <small>
+                        Enter WMS service URL
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <span class="flow-number">
+                    02
+                </span>
+
+                <div>
+
+                    <strong>
+                        Discover
+                    </strong>
+
+                    <small>
+                        Retrieve available layers
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="flow-line"></div>
+
+
+            <div class="flow-item">
+
+                <span class="flow-number">
+                    03
+                </span>
+
+                <div>
+
+                    <strong>
+                        Analyze
+                    </strong>
+
+                    <small>
+                        Select imagery for AI analysis
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT SIDE
+    ================================================= -->
+
+    <section class="wms-panel">
+
+
+        <!-- HEADER -->
+
+        <div class="wms-panel-header">
+
+            <div>
+
+                <span class="panel-label">
+                    WMS SERVICE
+                </span>
+
+                <h2>
+                    Connect to a service
+                </h2>
+
+            </div>
+
+
+            <div
+                class="connection-indicator"
+                id="connectionStatus">
+
+                <span></span>
+
+                Not Connected
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             URL FORM
+        ================================================= -->
+
+        <div class="wms-form">
+
+
+            <label for="wms-url">
+                WMS SERVICE URL
+            </label>
+
+
+            <div class="url-input">
+
+                <span class="url-icon">
+                    ◉
+                </span>
+
+
+                <input
+                    type="text"
+                    id="wms-url"
+                    placeholder="https://example.com/geoserver/wms"
+                >
+
+            </div>
+
+
+            <p class="input-hint">
+
+                Enter the URL of an OGC-compatible
+                Web Map Service.
+
+            </p>
+
+
+            <button
+                class="connect-btn"
+                id="connectWMS"
+                type="button">
+
+                Connect to WMS
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+            <p
+                id="connectionError"
+                style="
+                    display:none;
+                    color:#ef8c7d;
+                    font-size:10px;
+                    margin-top:12px;
+                    line-height:1.5;
+                ">
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SERVICE INFORMATION
+        ================================================= -->
+
+        <div class="service-info">
+
+
+            <div class="service-info-header">
+
+                <span>
+                    SERVICE INFORMATION
+                </span>
+
+                <span
+                    class="info-status"
+                    id="serviceStatus">
+
+                    Waiting for connection
+
+                </span>
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-item">
+
+                    <small>
+                        WMS VERSION
+                    </small>
+
+                    <strong id="wmsVersion">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <small>
+                        CRS
+                    </small>
+
+                    <strong id="wmsCRS">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <small>
+                        FORMAT
+                    </small>
+
+                    <strong id="wmsFormat">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <small>
+                        STATUS
+                    </small>
+
+                    <strong id="wmsStatusText">
+                        Not connected
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             AVAILABLE LAYERS
+        ================================================= -->
+
+        <div class="layers-box">
+
+
+            <div class="layers-header">
+
+                <div>
+
+                    <span>
+                        AVAILABLE LAYERS
+                    </span>
+
+                    <small id="layerCount">
+                        Connect to discover layers
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="layersContainer"
+                class="layer-placeholder">
+
+                <div class="placeholder-icon">
+                    ◇
+                </div>
+
+                <strong>
+                    No layers available
+                </strong>
+
+                <p>
+                    Connect to a WMS service to
+                    retrieve its available layers.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================= -->
+
+        <div class="wms-footer">
+
+
+            <span id="selectionMessage">
+
+                Select a layer to continue
+
+            </span>
+
+
+            <button
+                class="workspace-btn"
+                id="workspaceBtn"
+                type="button"
+                disabled>
+
+                Open Map Workspace
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   GET ELEMENTS
+===================================================== */
+
+const connectButton =
+    document.getElementById("connectWMS");
+
+const workspaceButton =
+    document.getElementById("workspaceBtn");
+
+const urlInput =
+    document.getElementById("wms-url");
+
+const layersContainer =
+    document.getElementById("layersContainer");
+
+const layerCount =
+    document.getElementById("layerCount");
+
+const connectionStatus =
+    document.getElementById("connectionStatus");
+
+const connectionError =
+    document.getElementById("connectionError");
+
+const serviceStatus =
+    document.getElementById("serviceStatus");
+
+const wmsVersion =
+    document.getElementById("wmsVersion");
+
+const wmsCRS =
+    document.getElementById("wmsCRS");
+
+const wmsFormat =
+    document.getElementById("wmsFormat");
+
+const wmsStatusText =
+    document.getElementById("wmsStatusText");
+
+const selectionMessage =
+    document.getElementById("selectionMessage");
+
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let selectedLayer = null;
+
+let selectedWMS = null;
+
+
+
+/* =====================================================
+   CONNECT BUTTON
+===================================================== */
+
+connectButton.addEventListener("click", async function () {
+
+
+    connectionError.style.display = "none";
+
+
+    let wmsURL =
+        urlInput.value.trim();
+
+
+    /* Check URL */
+
+    if (wmsURL === "") {
+
+        showError(
+            "Please enter a WMS service URL."
+        );
+
+        return;
+
+    }
+
+
+    /* Validate URL */
+
+    try {
+
+        new URL(wmsURL);
+
+    }
+
+    catch (error) {
+
+        showError(
+            "Please enter a valid WMS URL."
+        );
+
+        return;
+
+    }
+
+
+    /* Button loading state */
+
+    connectButton.disabled = true;
+
+    connectButton.innerHTML =
+        "Connecting...";
+
+
+    connectionStatus.innerHTML =
+        '<span style="background:#e8bd68;"></span> Connecting';
+
+
+    serviceStatus.textContent =
+        "Reading capabilities...";
+
+
+    try {
+
+
+        /* =============================================
+           CREATE GETCAPABILITIES URL
+        ============================================= */
+
+        const capabilitiesURL =
+            new URL(wmsURL);
+
+
+        capabilitiesURL.searchParams.set(
+            "service",
+            "WMS"
+        );
+
+
+        capabilitiesURL.searchParams.set(
+            "request",
+            "GetCapabilities"
+        );
+
+
+        capabilitiesURL.searchParams.set(
+            "version",
+            "1.3.0"
+        );
+
+
+
+        /* =============================================
+           REQUEST WMS CAPABILITIES
+        ============================================= */
+
+        const response =
+            await fetch(
+                capabilitiesURL.toString()
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "HTTP " + response.status
+            );
+
+        }
+
+
+
+        /* =============================================
+           READ RESPONSE
+        ============================================= */
+
+        const xmlText =
+            await response.text();
+
+
+        const parser =
+            new DOMParser();
+
+
+        const xml =
+            parser.parseFromString(
+                xmlText,
+                "text/xml"
+            );
+
+
+
+        /* =============================================
+           CHECK XML
+        ============================================= */
+
+        if (
+            xml.getElementsByTagName(
+                "parsererror"
+            ).length > 0
+        ) {
+
+            throw new Error(
+                "Invalid WMS response."
+            );
+
+        }
+
+
+
+        /* =============================================
+           GET VERSION
+        ============================================= */
+
+        let version =
+            xml.documentElement.getAttribute(
+                "version"
+            );
+
+
+        if (!version) {
+
+            version = "1.3.0";
+
+        }
+
+
+
+        /* =============================================
+           FIND LAYERS
+        ============================================= */
+
+        const layerElements =
+            Array.from(
+                xml.getElementsByTagName(
+                    "Layer"
+                )
+            );
+
+
+        const layers = [];
+
+
+        layerElements.forEach(
+            function(layerElement) {
+
+
+                const nameElement =
+                    layerElement.getElementsByTagName(
+                        "Name"
+                    )[0];
+
+
+                const titleElement =
+                    layerElement.getElementsByTagName(
+                        "Title"
+                    )[0];
+
+
+                if (
+                    nameElement &&
+                    nameElement.textContent.trim() !== ""
+                ) {
+
+
+                    let layerName =
+                        nameElement.textContent.trim();
+
+
+                    let layerTitle =
+                        layerName;
+
+
+                    if (titleElement) {
+
+                        layerTitle =
+                            titleElement.textContent.trim();
+
+                    }
+
+
+                    layers.push({
+
+                        name: layerName,
+
+                        title: layerTitle
+
+                    });
+
+                }
+
+            }
+        );
+
+
+
+        /* =============================================
+           CHECK LAYERS
+        ============================================= */
+
+        if (layers.length === 0) {
+
+            throw new Error(
+                "No selectable layers were found."
+            );
+
+        }
+
+
+
+        /* =============================================
+           FIND CRS
+        ============================================= */
+
+        const crsElements =
+            Array.from(
+                xml.getElementsByTagName(
+                    "CRS"
+                )
+            );
+
+
+        let detectedCRS =
+            "EPSG:4326";
+
+
+        for (
+            let i = 0;
+            i < crsElements.length;
+            i++
+        ) {
+
+            const value =
+                crsElements[i]
+                    .textContent
+                    .trim()
+                    .toUpperCase();
+
+
+            if (
+                value.includes(
+                    "EPSG:4326"
+                )
+            ) {
+
+                detectedCRS =
+                    "EPSG:4326";
+
+                break;
+
+            }
+
+        }
+
+
+
+        /* =============================================
+           SAVE WMS INFORMATION
+        ============================================= */
+
+        selectedWMS = {
+
+            url: wmsURL,
+
+            version: version,
+
+            crs: detectedCRS,
+
+            format: "image/png",
+
+            layers: layers
+
+        };
+
+
+
+        /* =============================================
+           UPDATE INFORMATION
+        ============================================= */
+
+        wmsVersion.textContent =
+            version;
+
+
+        wmsCRS.textContent =
+            detectedCRS;
+
+
+        wmsFormat.textContent =
+            "image/png";
+
+
+        wmsStatusText.textContent =
+            "Connected";
+
+
+        wmsStatusText.style.color =
+            "#73e6a3";
+
+
+        serviceStatus.textContent =
+            "Capabilities loaded";
+
+
+        connectionStatus.innerHTML =
+            '<span style="background:#73e6a3;"></span> Connected';
+
+
+
+        /* =============================================
+           SHOW LAYERS
+        ============================================= */
+
+        displayLayers(layers);
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "WMS Error:",
+            error
+        );
+
+
+        connectionStatus.innerHTML =
+            '<span style="background:#ef8c7d;"></span> Connection Failed';
+
+
+        serviceStatus.textContent =
+            "Connection failed";
+
+
+        wmsStatusText.textContent =
+            "Failed";
+
+
+        wmsStatusText.style.color =
+            "#ef8c7d";
+
+
+        showError(
+            "Unable to connect to this WMS service. " +
+            "Check the URL or whether the server allows browser requests."
+        );
+
+    }
+
+
+    finally {
+
+        connectButton.disabled =
+            false;
+
+
+        connectButton.innerHTML =
+            'Connect to WMS <span>→</span>';
+
+    }
+
+});
+
+
+
+/* =====================================================
+   DISPLAY LAYERS
+===================================================== */
+
+function displayLayers(layers) {
+
+
+    layersContainer.innerHTML = "";
+
+
+    layerCount.textContent =
+        layers.length +
+        " layer" +
+        (
+            layers.length === 1
+            ? ""
+            : "s"
+        ) +
+        " discovered";
+
+
+    layers.forEach(
+        function(layer) {
+
+
+            const layerItem =
+                document.createElement(
+                    "div"
+                );
+
+
+            layerItem.className =
+                "wms-layer-option";
+
+
+            layerItem.dataset.layerName =
+                layer.name;
+
+
+
+            /* Radio */
+
+            const label =
+                document.createElement(
+                    "label"
+                );
+
+
+            const radio =
+                document.createElement(
+                    "input"
+                );
+
+
+            radio.type =
+                "radio";
+
+
+            radio.name =
+                "wmsLayer";
+
+
+            radio.value =
+                layer.name;
+
+
+            const radioCircle =
+                document.createElement(
+                    "span"
+                );
+
+
+            radioCircle.className =
+                "layer-radio";
+
+
+            label.appendChild(
+                radio
+            );
+
+
+            label.appendChild(
+                radioCircle
+            );
+
+
+
+            /* Colour */
+
+            const color =
+                document.createElement(
+                    "div"
+                );
+
+
+            color.className =
+                "layer-option-color";
+
+
+
+            /* Information */
+
+            const info =
+                document.createElement(
+                    "div"
+                );
+
+
+            info.className =
+                "layer-option-info";
+
+
+            const title =
+                document.createElement(
+                    "strong"
+                );
+
+
+            title.textContent =
+                layer.title;
+
+
+            const name =
+                document.createElement(
+                    "small"
+                );
+
+
+            name.textContent =
+                layer.name;
+
+
+            info.appendChild(
+                title
+            );
+
+
+            info.appendChild(
+                name
+            );
+
+
+
+            /* Build item */
+
+            layerItem.appendChild(
+                label
+            );
+
+
+            layerItem.appendChild(
+                color
+            );
+
+
+            layerItem.appendChild(
+                info
+            );
+
+
+
+            /* Select layer */
+
+            layerItem.addEventListener(
+                "click",
+                function() {
+
+                    selectLayer(
+                        layer,
+                        layerItem
+                    );
+
+                }
+            );
+
+
+            layersContainer.appendChild(
+                layerItem
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   SELECT LAYER
+===================================================== */
+
+function selectLayer(
+    layer,
+    layerElement
+) {
+
+
+    const allLayerItems =
+        document.querySelectorAll(
+            ".wms-layer-option"
+        );
+
+
+    allLayerItems.forEach(
+        function(item) {
+
+            item.classList.remove(
+                "selected"
+            );
+
+        }
+    );
+
+
+    layerElement.classList.add(
+        "selected"
+    );
+
+
+    const radio =
+        layerElement.querySelector(
+            "input"
+        );
+
+
+    radio.checked =
+        true;
+
+
+    selectedLayer =
+        layer;
+
+
+    workspaceButton.disabled =
+        false;
+
+
+    selectionMessage.textContent =
+        "Selected: " +
+        layer.title;
+
+
+    selectionMessage.style.color =
+        "#73e6a3";
+
+}
+
+
+
+/* =====================================================
+   OPEN MAP WORKSPACE
+===================================================== */
+
+workspaceButton.addEventListener(
+    "click",
+    function() {
+
+
+        if (
+            selectedWMS === null ||
+            selectedLayer === null
+        ) {
+
+            return;
+
+        }
+
+
+        localStorage.setItem(
+            "geoseg_wms",
+            JSON.stringify(
+                selectedWMS
+            )
+        );
+
+
+        localStorage.setItem(
+            "geoseg_selected_layer",
+            JSON.stringify(
+                selectedLayer
+            )
+        );
+
+
+        window.location.href =
+            "map.html";
+
+    }
+);
+
+
+
+/* =====================================================
+   ERROR MESSAGE
+===================================================== */
+
+function showError(message) {
+
+    connectionError.textContent =
+        message;
+
+
+    connectionError.style.display =
+        "block";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

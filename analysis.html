@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Analysis | GeoSeg AI</title>
+
+    <!-- OpenLayers -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/ol@v10.10.0/ol.css">
+
+    <!-- Common CSS -->
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body class="analysis-body">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="map-navbar">
+
+    <a href="index.html"
+       class="logo">
+
+        <span class="logo-mark">◈</span>
+
+        GeoSeg <span class="logo-ai">AI</span>
+
+    </a>
+
+
+    <div class="map-nav-center">
+
+        <span class="map-status">
+
+            <span class="status-dot"></span>
+
+            WMS CONNECTED
+
+        </span>
+
+        <span class="nav-divider"></span>
+
+        <span id="analysisLayerName">
+            Loading...
+        </span>
+
+    </div>
+
+
+    <div class="map-nav-actions">
+
+        <a href="map.html"
+           class="map-nav-btn">
+
+            ← Map
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN ANALYSIS PAGE
+===================================================== -->
+
+<main class="analysis-page">
+
+
+    <!-- =================================================
+         LEFT SIDE
+    ================================================= -->
+
+    <section class="analysis-intro">
+
+        <div class="section-label">
+            STEP 02 / AI ANALYSIS
+        </div>
+
+
+        <h1>
+
+            Analyze your
+            <span>selected area.</span>
+
+        </h1>
+
+
+        <p>
+
+            The selected region is retrieved from
+            the WMS service and prepared for
+            on-device semantic segmentation.
+
+        </p>
+
+
+        <!-- PROCESS STEPS -->
+
+        <div class="analysis-steps">
+
+            <div class="analysis-step active">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <div>
+
+                    <strong>
+                        Retrieve imagery
+                    </strong>
+
+                    <small id="imageStepStatus">
+                        Preparing selected WMS image
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <div>
+
+                    <strong>
+                        Prepare image
+                    </strong>
+
+                    <small>
+                        Resize and normalize imagery
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <div>
+
+                    <strong>
+                        Run AI model
+                    </strong>
+
+                    <small>
+                        On-device semantic segmentation
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="analysis-step">
+
+                <div class="step-number">
+                    04
+                </div>
+
+                <div>
+
+                    <strong>
+                        Generate features
+                    </strong>
+
+                    <small>
+                        Convert segmentation into GIS data
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DEVICE INFORMATION -->
+
+        <div class="device-card">
+
+            <div class="panel-label">
+                DEVICE ACCELERATION
+            </div>
+
+
+            <div class="device-row">
+
+                <span>
+                    WebGPU
+                </span>
+
+                <strong id="webgpuStatus">
+                    Checking...
+                </strong>
+
+            </div>
+
+
+            <div class="device-row">
+
+                <span>
+                    Runtime
+                </span>
+
+                <strong>
+                    Browser
+                </strong>
+
+            </div>
+
+
+            <div class="device-row">
+
+                <span>
+                    Processing
+                </span>
+
+                <strong>
+                    Local Device
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT ANALYSIS PANEL
+    ================================================= -->
+
+    <section class="analysis-panel">
+
+
+        <!-- PANEL HEADER -->
+
+        <div class="analysis-panel-header">
+
+            <div>
+
+                <span class="panel-label">
+                    SELECTED REGION
+                </span>
+
+                <h2>
+                    Image Preview
+                </h2>
+
+            </div>
+
+
+            <div class="analysis-status"
+                 id="analysisStatus">
+
+                <span></span>
+
+                Preparing
+
+            </div>
+
+        </div>
+
+
+
+        <!-- IMAGE PREVIEW -->
+
+        <div class="image-preview">
+
+            <div class="image-loading"
+                 id="imageLoading">
+
+                <div class="loading-spinner"></div>
+
+                <strong>
+                    Retrieving WMS imagery
+                </strong>
+
+                <small>
+                    Requesting the selected geographic region...
+                </small>
+
+            </div>
+
+
+            <img
+                id="selectedImage"
+                alt="Selected WMS imagery"
+                style="display:none;"
+            >
+
+
+            <div class="image-overlay-label"
+                 id="imageLabel"
+                 style="display:none;">
+
+                WMS SELECTED REGION
+
+            </div>
+
+        </div>
+
+
+
+        <!-- AREA INFORMATION -->
+
+        <div class="region-information">
+
+            <div class="panel-label">
+                REGION INFORMATION
+            </div>
+
+
+            <div class="region-grid">
+
+                <div class="region-item">
+
+                    <small>
+                        WEST
+                    </small>
+
+                    <strong id="westValue">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="region-item">
+
+                    <small>
+                        SOUTH
+                    </small>
+
+                    <strong id="southValue">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="region-item">
+
+                    <small>
+                        EAST
+                    </small>
+
+                    <strong id="eastValue">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="region-item">
+
+                    <small>
+                        NORTH
+                    </small>
+
+                    <strong id="northValue">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="region-bottom">
+
+                <div>
+
+                    <span>
+                        AREA
+                    </span>
+
+                    <strong id="areaValue">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        IMAGE SIZE
+                    </span>
+
+                    <strong>
+                        1024 × 1024
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        CRS
+                    </span>
+
+                    <strong id="crsValue">
+                        EPSG:3857
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- AI MODEL PANEL -->
+
+        <div class="model-panel">
+
+            <div class="model-header">
+
+                <div>
+
+                    <span class="panel-label">
+                        AI MODEL
+                    </span>
+
+                    <h3>
+                        Semantic Segmentation
+                    </h3>
+
+                </div>
+
+
+                <span class="model-badge"
+                      id="modelBadge">
+
+                    NOT LOADED
+
+                </span>
+
+            </div>
+
+
+            <p>
+
+                The selected WMS imagery will be
+                processed locally on the device.
+                No image needs to be uploaded to
+                a remote AI server.
+
+            </p>
+
+
+            <div class="model-info">
+
+                <div>
+
+                    <small>
+                        MODEL
+                    </small>
+
+                    <strong>
+                        Segmentation Model
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        RUNTIME
+                    </small>
+
+                    <strong id="runtimeValue">
+                        WebGPU / WASM
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        INPUT
+                    </small>
+
+                    <strong>
+                        1024 × 1024
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACTION BUTTON -->
+
+        <div class="analysis-action">
+
+            <button
+                id="runSegmentation"
+                class="run-analysis-btn"
+                type="button"
+                disabled>
+
+                <span id="buttonText">
+                    Prepare Image First
+                </span>
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+            <p id="actionMessage">
+                Waiting for selected WMS imagery.
+            </p>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     OPENLAYERS
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.10.0/dist/ol.js"></script>
+
+
+
+<script>
+
+/* =====================================================
+   GET SAVED DATA
+===================================================== */
+
+const savedWMS =
+    localStorage.getItem("geoseg_wms");
+
+const savedLayer =
+    localStorage.getItem(
+        "geoseg_selected_layer"
+    );
+
+const savedBBox =
+    localStorage.getItem(
+        "geoseg_selected_bbox"
+    );
+
+
+/* =====================================================
+   CHECK DATA
+===================================================== */
+
+if (
+    !savedWMS ||
+    !savedLayer ||
+    !savedBBox
+) {
+
+    alert(
+        "No selected analysis area was found."
+    );
+
+    window.location.href =
+        "map.html";
+
+}
+
+
+/* =====================================================
+   PARSE SAVED DATA
+===================================================== */
+
+let wmsData;
+let selectedLayer;
+let bbox;
+
+try {
+
+    wmsData =
+        JSON.parse(savedWMS);
+
+    selectedLayer =
+        JSON.parse(savedLayer);
+
+    bbox =
+        JSON.parse(savedBBox);
+
+} catch (error) {
+
+    console.error(
+        "Failed to parse saved WMS data:",
+        error
+    );
+
+    alert(
+        "Saved WMS information is invalid. Please select the area again."
+    );
+
+    window.location.href =
+        "map.html";
+
+}
+
+
+/* =====================================================
+   DEBUG
+===================================================== */
+
+console.log(
+    "========================================"
+);
+
+console.log(
+    "GeoSeg AI Analysis"
+);
+
+console.log(
+    "WMS Data:",
+    wmsData
+);
+
+console.log(
+    "Selected Layer:",
+    selectedLayer
+);
+
+console.log(
+    "Selected BBOX:",
+    bbox
+);
+
+console.log(
+    "========================================"
+);
+
+
+/* =====================================================
+   UPDATE PAGE INFORMATION
+===================================================== */
+
+document.getElementById(
+    "analysisLayerName"
+).textContent =
+    selectedLayer.title ||
+    selectedLayer.name ||
+    "Selected Layer";
+
+
+document.getElementById(
+    "westValue"
+).textContent =
+    Number(bbox.west).toFixed(6);
+
+
+document.getElementById(
+    "southValue"
+).textContent =
+    Number(bbox.south).toFixed(6);
+
+
+document.getElementById(
+    "eastValue"
+).textContent =
+    Number(bbox.east).toFixed(6);
+
+
+document.getElementById(
+    "northValue"
+).textContent =
+    Number(bbox.north).toFixed(6);
+
+
+document.getElementById(
+    "crsValue"
+).textContent =
+    "EPSG:3857";
+
+
+/* =====================================================
+   CALCULATE AREA
+===================================================== */
+
+function calculateArea(
+    west,
+    south,
+    east,
+    north
+) {
+
+    const latitude =
+        (south + north) / 2;
+
+    const kmPerDegreeLat =
+        111.32;
+
+    const kmPerDegreeLon =
+        111.32 *
+        Math.cos(
+            latitude *
+            Math.PI /
+            180
+        );
+
+    const width =
+        Math.abs(
+            east - west
+        ) *
+        kmPerDegreeLon;
+
+    const height =
+        Math.abs(
+            north - south
+        ) *
+        kmPerDegreeLat;
+
+    return width * height;
+}
+
+
+const area =
+    calculateArea(
+        Number(bbox.west),
+        Number(bbox.south),
+        Number(bbox.east),
+        Number(bbox.north)
+    );
+
+
+document.getElementById(
+    "areaValue"
+).textContent =
+    area.toFixed(2) +
+    " km²";
+
+
+/* =====================================================
+   WEBGPU CHECK
+===================================================== */
+
+async function checkWebGPU() {
+
+    const status =
+        document.getElementById(
+            "webgpuStatus"
+        );
+
+
+    if (
+        "gpu" in navigator
+    ) {
+
+        try {
+
+            const adapter =
+                await navigator.gpu.requestAdapter();
+
+
+            if (adapter) {
+
+                status.textContent =
+                    "Available ✓";
+
+                status.style.color =
+                    "#73e6a3";
+
+                return true;
+
+            }
+
+        } catch (error) {
+
+            console.log(
+                "WebGPU check failed:",
+                error
+            );
+
+        }
+
+    }
+
+
+    status.textContent =
+        "Unavailable";
+
+    status.style.color =
+        "#d89a83";
+
+
+    document.getElementById(
+        "runtimeValue"
+    ).textContent =
+        "WebAssembly / CPU";
+
+
+    return false;
+
+}
+
+
+checkWebGPU();
+
+
+/* =====================================================
+   CONVERT BBOX TO EPSG:3857
+===================================================== */
+
+let bbox3857;
+
+try {
+
+    bbox3857 =
+        ol.proj.transformExtent(
+
+            [
+                Number(bbox.west),
+                Number(bbox.south),
+                Number(bbox.east),
+                Number(bbox.north)
+            ],
+
+            "EPSG:4326",
+
+            "EPSG:3857"
+
+        );
+
+    console.log(
+        "Converted BBOX EPSG:3857:",
+        bbox3857
+    );
+
+} catch (error) {
+
+    console.error(
+        "BBOX conversion failed:",
+        error
+    );
+
+}
+
+
+/* =====================================================
+   IMAGE ELEMENTS
+===================================================== */
+
+const selectedImage =
+    document.getElementById(
+        "selectedImage"
+    );
+
+const imageLoading =
+    document.getElementById(
+        "imageLoading"
+    );
+
+const imageLabel =
+    document.getElementById(
+        "imageLabel"
+    );
+
+const analysisStatus =
+    document.getElementById(
+        "analysisStatus"
+    );
+
+const imageStepStatus =
+    document.getElementById(
+        "imageStepStatus"
+    );
+
+const runButton =
+    document.getElementById(
+        "runSegmentation"
+    );
+
+const buttonText =
+    document.getElementById(
+        "buttonText"
+    );
+
+const actionMessage =
+    document.getElementById(
+        "actionMessage"
+    );
+
+
+/* =====================================================
+   CREATE WMS PROXY URL
+===================================================== */
+
+const proxyURL =
+    "/wms-image" +
+    "?url=" +
+    encodeURIComponent(
+        wmsData.url
+    ) +
+    "&layer=" +
+    encodeURIComponent(
+        selectedLayer.name
+    ) +
+    "&bbox=" +
+    encodeURIComponent(
+        bbox3857.join(",")
+    );
+
+
+/* =====================================================
+   DEBUG WMS REQUEST
+===================================================== */
+
+console.log(
+    "========================================"
+);
+
+console.log(
+    "WMS IMAGE REQUEST"
+);
+
+console.log(
+    "WMS URL:",
+    wmsData.url
+);
+
+console.log(
+    "Layer:",
+    selectedLayer.name
+);
+
+console.log(
+    "BBOX:",
+    bbox3857
+);
+
+console.log(
+    "Proxy URL:",
+    proxyURL
+);
+
+console.log(
+    "========================================"
+);
+
+
+/* =====================================================
+   PREPARE IMAGE UI
+===================================================== */
+
+imageLoading.style.display =
+    "flex";
+
+selectedImage.style.display =
+    "none";
+
+imageLabel.style.display =
+    "none";
+
+
+analysisStatus.innerHTML =
+    "<span></span> Preparing";
+
+
+imageStepStatus.textContent =
+    "Requesting WMS imagery";
+
+
+actionMessage.textContent =
+    "Retrieving the selected geographic region.";
+
+
+/* =====================================================
+   LOAD WMS IMAGE
+===================================================== */
+
+console.log(
+    "Starting WMS image request..."
+);
+
+
+selectedImage.src =
+    proxyURL;
+
+
+/* =====================================================
+   IMAGE LOADED SUCCESSFULLY
+===================================================== */
+
+selectedImage.onload =
+    function () {
+
+        console.log(
+            "WMS IMAGE LOADED SUCCESSFULLY!"
+        );
+
+
+        /* Hide loading */
+
+        imageLoading.style.display =
+            "none";
+
+
+        /* Show image */
+
+        selectedImage.style.display =
+            "block";
+
+
+        imageLabel.style.display =
+            "block";
+
+
+        /* Status */
+
+        analysisStatus.innerHTML =
+            "<span></span> Imagery Ready";
+
+
+        analysisStatus.classList.add(
+            "ready"
+        );
+
+
+        /* Step status */
+
+        imageStepStatus.textContent =
+            "WMS imagery retrieved successfully";
+
+
+        imageStepStatus.style.color =
+            "#73e6a3";
+
+
+        /* Model ready */
+
+        document.getElementById(
+            "modelBadge"
+        ).textContent =
+            "READY";
+
+
+        document.getElementById(
+            "modelBadge"
+        ).classList.add(
+            "ready"
+        );
+
+
+        /* Enable button */
+
+        runButton.disabled =
+            false;
+
+
+        buttonText.textContent =
+            "Run AI Segmentation";
+
+
+        actionMessage.textContent =
+            "Image ready for AI analysis.";
+
+    };
+
+
+/* =====================================================
+   IMAGE ERROR
+===================================================== */
+
+selectedImage.onerror =
+    function (error) {
+
+        console.error(
+            "WMS IMAGE FAILED"
+        );
+
+        console.error(
+            "Proxy URL:",
+            proxyURL
+        );
+
+        console.error(
+            "Error:",
+            error
+        );
+
+
+        imageLoading.innerHTML = `
+
+            <strong>
+                Unable to retrieve imagery
+            </strong>
+
+            <small>
+                The WMS server could not return
+                the selected region.
+            </small>
+
+        `;
+
+
+        analysisStatus.innerHTML =
+            "<span></span> Image Error";
+
+
+        analysisStatus.classList.add(
+            "error"
+        );
+
+
+        imageStepStatus.textContent =
+            "WMS image request failed";
+
+
+        imageStepStatus.style.color =
+            "#d89a83";
+
+
+        actionMessage.textContent =
+            "WMS image request failed. Check the backend terminal.";
+
+    };
+
+
+/* =====================================================
+   RUN AI SEGMENTATION
+===================================================== */
+
+runButton.addEventListener(
+    "click",
+    async function () {
+
+        console.log(
+            "Starting AI segmentation..."
+        );
+
+
+        runButton.disabled =
+            true;
+
+
+        buttonText.textContent =
+            "Running AI Model...";
+
+
+        actionMessage.textContent =
+            "Running satellite image through AI segmentation...";
+
+
+        analysisStatus.innerHTML =
+            "<span></span> AI Processing";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/segment",
+                    {
+                        method: "POST"
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "Segmentation response:",
+                data
+            );
+
+
+            if (!data.success) {
+
+                throw new Error(
+                    data.error ||
+                    "Segmentation failed"
+                );
+
+            }
+
+
+            console.log(
+                "AI segmentation completed!"
+            );
+
+
+            /* Save original image */
+
+            localStorage.setItem(
+                "geoseg_analysis_image",
+                proxyURL
+            );
+
+
+            /* Save segmentation result */
+
+            localStorage.setItem(
+                "geoseg_segmentation_result",
+                "/segmentation_result.png"
+            );
+
+
+            /* Save segmentation mask */
+
+            localStorage.setItem(
+                "geoseg_segmentation_mask",
+                "/segmentation_mask.png"
+            );
+
+
+            /* Open results */
+
+            window.location.href =
+                "results.html";
+
+        }
+
+
+        catch (error) {
+
+            console.error(
+                "Segmentation error:",
+                error
+            );
+
+
+            analysisStatus.innerHTML =
+                "<span></span> AI Error";
+
+
+            actionMessage.textContent =
+                "AI segmentation failed. Make sure the Python backend is running.";
+
+
+            buttonText.textContent =
+                "Try Again";
+
+
+            runButton.disabled =
+                false;
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

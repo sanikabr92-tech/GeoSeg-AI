@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Map Workspace | GeoSeg AI</title>
+
+    <!-- OpenLayers -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/ol@v10.10.0/ol.css">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body class="map-body">
+
+
+<!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+<header class="map-navbar">
+
+    <a href="index.html" class="logo">
+
+        <span class="logo-mark">◈</span>
+
+        GeoSeg <span class="logo-ai">AI</span>
+
+    </a>
+
+
+    <div class="map-nav-center">
+
+        <span class="map-status">
+
+            <span class="status-dot"></span>
+
+            WMS CONNECTED
+
+        </span>
+
+        <span class="nav-divider"></span>
+
+        <span class="current-layer"
+              id="currentLayerName">
+
+            Loading layer...
+
+        </span>
+
+    </div>
+
+
+    <div class="map-nav-actions">
+
+        <a href="wms.html"
+           class="map-nav-btn">
+
+            WMS
+
+        </a>
+
+
+        <button
+            class="map-nav-btn"
+            id="exportTopButton"
+            type="button">
+
+            Export
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN GIS WORKSPACE
+===================================================== -->
+
+<main class="gis-workspace">
+
+
+    <!-- =================================================
+         LEFT TOOLBAR
+    ================================================= -->
+
+    <aside class="map-toolbar">
+
+
+        <!-- SELECT AREA -->
+
+        <button
+            class="tool-btn active"
+            id="selectAreaTool"
+            title="Select Area"
+            type="button">
+
+            ⬡
+
+        </button>
+
+
+        <!-- ZOOM IN -->
+
+        <button
+            class="tool-btn"
+            id="zoomInTool"
+            title="Zoom In"
+            type="button">
+
+            +
+
+        </button>
+
+
+        <!-- ZOOM OUT -->
+
+        <button
+            class="tool-btn"
+            id="zoomOutTool"
+            title="Zoom Out"
+            type="button">
+
+            −
+
+        </button>
+
+
+        <!-- RESET -->
+
+        <button
+            class="tool-btn"
+            id="resetTool"
+            title="Reset View"
+            type="button">
+
+            ⌂
+
+        </button>
+
+
+        <div class="toolbar-line"></div>
+
+
+        <!-- DRAW RECTANGLE -->
+
+        <button
+            class="tool-btn"
+            id="rectangleTool"
+            title="Draw Rectangle"
+            type="button">
+
+            □
+
+        </button>
+
+
+        <!-- CLEAR SELECTION -->
+
+        <button
+            class="tool-btn"
+            id="clearTool"
+            title="Clear Selection"
+            type="button">
+
+            ×
+
+        </button>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAP AREA
+    ================================================= -->
+
+    <section class="map-container">
+
+
+        <!-- MAP TOP OVERLAY -->
+
+        <div class="map-overlay-top">
+
+
+            <div class="map-location">
+
+                <span class="location-pin">
+                    ◉
+                </span>
+
+                <span id="mapLocationText">
+                    Loading map...
+                </span>
+
+            </div>
+
+
+            <div class="map-controls">
+
+                <span id="mapVersion">
+                    WMS
+                </span>
+
+                <span id="mapCRS">
+                    EPSG:4326
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             REAL OPENLAYERS MAP
+        ================================================= -->
+
+        <div
+            id="map"
+            class="gis-map">
+        </div>
+
+
+
+        <!-- =================================================
+             MAP STATUS MESSAGE
+        ================================================= -->
+
+        <div
+            id="mapMessage"
+            class="map-message">
+
+            Loading WMS imagery...
+
+        </div>
+
+
+
+        <!-- =================================================
+             SELECTION INFORMATION
+        ================================================= -->
+
+        <div
+            id="selectionInfo"
+            class="selection-info">
+
+            <span>
+                SELECTED AREA
+            </span>
+
+            <strong id="selectionArea">
+                —
+            </strong>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAP BOTTOM BAR
+        ================================================= -->
+
+        <div class="map-bottom-bar">
+
+
+            <div class="coordinate-info">
+
+                <span>
+                    LAT
+                </span>
+
+                <strong id="latitude">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="coordinate-info">
+
+                <span>
+                    LON
+                </span>
+
+                <strong id="longitude">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="coordinate-info">
+
+                <span>
+                    ZOOM
+                </span>
+
+                <strong id="zoomLevel">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="coordinate-info">
+
+                <span>
+                    CRS
+                </span>
+
+                <strong id="viewCRS">
+                    EPSG:3857
+                </strong>
+
+            </div>
+
+
+            <div class="map-instruction">
+
+                <span class="instruction-dot"></span>
+
+                <span id="mapInstruction">
+                    Draw a rectangle to select an area
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT LAYER PANEL
+    ================================================= -->
+
+    <aside class="layer-panel">
+
+
+        <!-- PANEL HEADER -->
+
+        <div class="layer-panel-header">
+
+            <div>
+
+                <span class="panel-label">
+                    MAP LAYERS
+                </span>
+
+                <h2>
+                    Layers
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             WMS LAYER
+        ================================================= -->
+
+        <div
+            class="layer-item active-layer">
+
+
+            <div class="layer-main">
+
+
+                <label class="layer-check">
+
+                    <input
+                        type="checkbox"
+                        id="wmsVisibility"
+                        checked>
+
+                    <span class="custom-checkbox"></span>
+
+                </label>
+
+
+                <div class="layer-color wms-color"></div>
+
+
+                <div class="layer-name">
+
+                    <strong id="layerPanelName">
+                        WMS Imagery
+                    </strong>
+
+                    <small>
+                        WMS Source
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             AI RESULT LAYER
+        ================================================= -->
+
+        <div class="layer-item">
+
+
+            <div class="layer-main">
+
+
+                <label class="layer-check">
+
+                    <input
+                        type="checkbox"
+                        id="aiVisibility"
+                        disabled>
+
+                    <span class="custom-checkbox"></span>
+
+                </label>
+
+
+                <div class="layer-color ai-color"></div>
+
+
+                <div class="layer-name">
+
+                    <strong>
+                        Segmentation Result
+                    </strong>
+
+                    <small>
+                        AI Output
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SELECTED FEATURES
+        ================================================= -->
+
+        <div class="layer-item">
+
+
+            <div class="layer-main">
+
+
+                <label class="layer-check">
+
+                    <input
+                        type="checkbox"
+                        id="featureVisibility"
+                        disabled>
+
+                    <span class="custom-checkbox"></span>
+
+                </label>
+
+
+                <div class="layer-color feature-color"></div>
+
+
+                <div class="layer-name">
+
+                    <strong>
+                        Selected Features
+                    </strong>
+
+                    <small>
+                        Export Selection
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             OPACITY
+        ================================================= -->
+
+        <div class="layer-settings">
+
+
+            <div class="setting-header">
+
+                <span>
+                    WMS OPACITY
+                </span>
+
+                <strong id="opacityValue">
+                    80%
+                </strong>
+
+            </div>
+
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                id="opacitySlider"
+                class="opacity-slider">
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAP INFORMATION
+        ================================================= -->
+
+        <div class="map-info">
+
+
+            <div class="panel-label">
+                MAP INFORMATION
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Service
+                </span>
+
+                <strong>
+                    WMS
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Version
+                </span>
+
+                <strong id="infoVersion">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Layer
+                </span>
+
+                <strong id="infoLayer">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Projection
+                </span>
+
+                <strong id="infoCRS">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    Status
+                </span>
+
+                <strong
+                    class="online-text"
+                    id="infoStatus">
+
+                    ● Loading
+
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             ANALYZE BUTTON
+        ================================================= -->
+
+        <button
+            class="analyze-area-btn"
+            id="analyzeAreaBtn"
+            type="button"
+            disabled>
+
+            Analyze Selected Area
+
+            <span>
+                →
+            </span>
+
+        </button>
+
+
+    </aside>
+
+</main>
+
+
+
+<!-- =====================================================
+     OPENLAYERS
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.10.0/dist/ol.js"></script>
+
+
+
+<script>
+
+
+/* =====================================================
+   CHECK SAVED WMS INFORMATION
+===================================================== */
+
+const savedWMS =
+    localStorage.getItem("geoseg_wms");
+
+const savedLayer =
+    localStorage.getItem(
+        "geoseg_selected_layer"
+    );
+
+
+if (!savedWMS || !savedLayer) {
+
+    alert(
+        "No WMS layer has been selected. Please connect to a WMS service first."
+    );
+
+    window.location.href =
+        "wms.html";
+
+}
+
+
+
+/* =====================================================
+   PARSE SAVED INFORMATION
+===================================================== */
+
+const wmsData =
+    JSON.parse(savedWMS);
+
+const selectedLayer =
+    JSON.parse(savedLayer);
+
+
+
+/* =====================================================
+   UPDATE UI
+===================================================== */
+
+document.getElementById(
+    "currentLayerName"
+).textContent =
+    selectedLayer.title;
+
+
+document.getElementById(
+    "layerPanelName"
+).textContent =
+    selectedLayer.title;
+
+
+document.getElementById(
+    "infoLayer"
+).textContent =
+    selectedLayer.name;
+
+
+document.getElementById(
+    "infoVersion"
+).textContent =
+    wmsData.version;
+
+
+document.getElementById(
+    "infoCRS"
+).textContent =
+    wmsData.crs;
+
+
+document.getElementById(
+    "mapVersion"
+).textContent =
+    "WMS " + wmsData.version;
+
+
+document.getElementById(
+    "mapCRS"
+).textContent =
+    wmsData.crs;
+
+
+
+/* =====================================================
+   OPENLAYERS CLASSES
+===================================================== */
+
+const Map =
+    ol.Map;
+
+const View =
+    ol.View;
+
+const TileLayer =
+    ol.layer.Tile;
+
+const TileWMS =
+    ol.source.TileWMS;
+
+const VectorLayer =
+    ol.layer.Vector;
+
+const VectorSource =
+    ol.source.Vector;
+
+const Draw =
+    ol.interaction.Draw;
+
+const Style =
+    ol.style.Style;
+
+const Stroke =
+    ol.style.Stroke;
+
+const Fill =
+    ol.style.Fill;
+
+const CircleStyle =
+    ol.style.Circle;
+
+const fromLonLat =
+    ol.proj.fromLonLat;
+
+const toLonLat =
+    ol.proj.toLonLat;
+
+const transformExtent =
+    ol.proj.transformExtent;
+
+
+
+/* =====================================================
+   WMS SOURCE
+===================================================== */
+
+const wmsSource =
+    new TileWMS({
+
+        url: wmsData.url,
+
+        params: {
+
+            "LAYERS":
+                selectedLayer.name,
+
+            "STYLES":
+                "",
+
+            "VERSION":
+                "1.3.0",
+
+            "FORMAT":
+                "image/png",
+
+            "TRANSPARENT":
+                true
+
+        },
+
+        projection:
+            "EPSG:3857",
+
+        transition:
+            0,
+
+        hidpi:
+            false
+
+    });
+
+
+
+/* =====================================================
+   WMS LAYER
+===================================================== */
+
+const wmsLayer =
+    new TileLayer({
+
+        source:
+            wmsSource,
+
+        opacity:
+            0.8
+
+    });
+
+
+
+/* =====================================================
+   VECTOR SOURCE FOR SELECTION
+===================================================== */
+
+const selectionSource =
+    new VectorSource();
+
+
+
+/* =====================================================
+   SELECTION LAYER
+===================================================== */
+
+const selectionLayer =
+    new VectorLayer({
+
+        source:
+            selectionSource,
+
+        style:
+            new Style({
+
+                stroke:
+                    new Stroke({
+
+                        color:
+                            "#73e6a3",
+
+                        width:
+                            2
+
+                    }),
+
+                fill:
+                    new Fill({
+
+                        color:
+                            "rgba(115,230,163,0.10)"
+
+                    })
+
+            })
+
+    });
+
+
+
+/* =====================================================
+   CREATE MAP
+===================================================== */
+
+const map =
+    new Map({
+
+        target:
+            "map",
+
+        layers: [
+
+            wmsLayer,
+
+            selectionLayer
+
+        ],
+
+        view:
+            new View({
+
+                projection:
+                    "EPSG:3857",
+
+                center:
+                    fromLonLat(
+                        [77.5946, 12.9716]
+                    ),
+
+                zoom:
+                    11
+
+            })
+
+    });
+
+
+
+/* =====================================================
+   MAP MESSAGE
+===================================================== */
+
+const mapMessage =
+    document.getElementById(
+        "mapMessage"
+    );
+
+
+
+/* =====================================================
+   WMS LOAD EVENTS
+===================================================== */
+
+wmsSource.on(
+    "tileloadstart",
+    function() {
+
+        mapMessage.textContent =
+            "Loading WMS imagery...";
+
+        mapMessage.style.display =
+            "block";
+
+    }
+);
+
+
+wmsSource.on(
+    "tileloaderror",
+    function() {
+
+        mapMessage.textContent =
+            "Unable to load WMS imagery. Check the service or layer.";
+
+        mapMessage.style.display =
+            "block";
+
+        document.getElementById(
+            "infoStatus"
+        ).textContent =
+            "● Error";
+
+        document.getElementById(
+            "infoStatus"
+        ).style.color =
+            "#ef8c7d";
+
+    }
+);
+
+
+wmsSource.on(
+    "tileloadend",
+    function() {
+
+        mapMessage.style.display =
+            "none";
+
+        document.getElementById(
+            "infoStatus"
+        ).textContent =
+            "● Online";
+
+        document.getElementById(
+            "infoStatus"
+        ).style.color =
+            "#73e6a3";
+
+    }
+);
+
+
+
+/* =====================================================
+   GET REAL LAYER EXTENT
+===================================================== */
+
+async function fitToWMSLayer() {
+
+
+    try {
+
+
+        const capabilitiesURL =
+            new URL(wmsData.url);
+
+
+        capabilitiesURL.searchParams.set(
+            "service",
+            "WMS"
+        );
+
+
+        capabilitiesURL.searchParams.set(
+            "request",
+            "GetCapabilities"
+        );
+
+
+        capabilitiesURL.searchParams.set(
+            "version",
+            wmsData.version
+        );
+
+
+        const response =
+            await fetch(
+                capabilitiesURL.toString()
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Capabilities request failed"
+            );
+
+        }
+
+
+        const xmlText =
+            await response.text();
+
+
+        const parser =
+            new DOMParser();
+
+
+        const xml =
+            parser.parseFromString(
+                xmlText,
+                "text/xml"
+            );
+
+
+        const layerElements =
+            Array.from(
+                xml.getElementsByTagName(
+                    "Layer"
+                )
+            );
+
+
+        let targetLayer =
+            null;
+
+
+        for (
+            let i = 0;
+            i < layerElements.length;
+            i++
+        ) {
+
+            const nameElement =
+                layerElements[i]
+                    .getElementsByTagName(
+                        "Name"
+                    )[0];
+
+
+            if (
+                nameElement &&
+                nameElement.textContent.trim()
+                ===
+                selectedLayer.name
+            ) {
+
+                targetLayer =
+                    layerElements[i];
+
+                break;
+
+            }
+
+        }
+
+
+        if (!targetLayer) {
+
+            return;
+
+        }
+
+
+        /* =============================================
+           GEOGRAPHIC BOUNDING BOX
+        ============================================= */
+
+        const geoBox =
+            targetLayer.getElementsByTagName(
+                "EX_GeographicBoundingBox"
+            )[0];
+
+
+        if (geoBox) {
+
+
+            const west =
+                parseFloat(
+                    geoBox
+                        .getElementsByTagName(
+                            "westBoundLongitude"
+                        )[0]
+                        .textContent
+                );
+
+
+            const south =
+                parseFloat(
+                    geoBox
+                        .getElementsByTagName(
+                            "southBoundLatitude"
+                        )[0]
+                        .textContent
+                );
+
+
+            const east =
+                parseFloat(
+                    geoBox
+                        .getElementsByTagName(
+                            "eastBoundLongitude"
+                        )[0]
+                        .textContent
+                );
+
+
+            const north =
+                parseFloat(
+                    geoBox
+                        .getElementsByTagName(
+                            "northBoundLatitude"
+                        )[0]
+                        .textContent
+                );
+
+
+            const extent4326 = [
+
+                west,
+                south,
+                east,
+                north
+
+            ];
+
+
+            const extent3857 =
+                transformExtent(
+                    extent4326,
+                    "EPSG:4326",
+                    "EPSG:3857"
+                );
+
+
+            map.getView().fit(
+                extent3857,
+                {
+
+                    padding:
+                        [100, 100, 100, 100],
+
+                    maxZoom:
+                        16,
+
+                    duration:
+                        700
+
+                }
+            );
+
+
+            document.getElementById(
+                "mapLocationText"
+            ).textContent =
+                "WMS Layer Extent";
+
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.warn(
+            "Could not automatically fit layer:",
+            error
+        );
+
+    }
+
+}
+
+
+fitToWMSLayer();
+
+
+
+/* =====================================================
+   ZOOM IN
+===================================================== */
+
+document.getElementById(
+    "zoomInTool"
+).addEventListener(
+    "click",
+    function() {
+
+        const view =
+            map.getView();
+
+        view.setZoom(
+            view.getZoom() + 1
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   ZOOM OUT
+===================================================== */
+
+document.getElementById(
+    "zoomOutTool"
+).addEventListener(
+    "click",
+    function() {
+
+        const view =
+            map.getView();
+
+        view.setZoom(
+            view.getZoom() - 1
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   RESET VIEW
+===================================================== */
+
+document.getElementById(
+    "resetTool"
+).addEventListener(
+    "click",
+    function() {
+
+        fitToWMSLayer();
+
+    }
+);
+
+
+
+/* =====================================================
+   WMS VISIBILITY
+===================================================== */
+
+document.getElementById(
+    "wmsVisibility"
+).addEventListener(
+    "change",
+    function(event) {
+
+        wmsLayer.setVisible(
+            event.target.checked
+        );
+
+    }
+);
+
+
+
+/* =====================================================
+   OPACITY
+===================================================== */
+
+document.getElementById(
+    "opacitySlider"
+).addEventListener(
+    "input",
+    function(event) {
+
+        const value =
+            Number(
+                event.target.value
+            );
+
+
+        wmsLayer.setOpacity(
+            value / 100
+        );
+
+
+        document.getElementById(
+            "opacityValue"
+        ).textContent =
+            value + "%";
+
+    }
+);
+
+
+
+/* =====================================================
+   DRAW INTERACTION
+===================================================== */
+
+let drawInteraction =
+    null;
+
+
+
+function startRectangleSelection() {
+
+
+    /* Remove old interaction */
+
+    if (drawInteraction) {
+
+        map.removeInteraction(
+            drawInteraction
+        );
+
+    }
+
+
+    /* Create rectangle draw */
+
+    drawInteraction =
+        new Draw({
+
+            source:
+                selectionSource,
+
+            type:
+                "Circle",
+
+            geometryFunction:
+                Draw.createBox()
+
+        });
+
+
+    map.addInteraction(
+        drawInteraction
+    );
+
+
+    document.getElementById(
+        "mapInstruction"
+    ).textContent =
+        "Click and drag on the map to select an area";
+
+
+    drawInteraction.on(
+        "drawstart",
+        function() {
+
+            selectionSource.clear();
+
+        }
+    );
+
+
+    drawInteraction.on(
+        "drawend",
+        function(event) {
+
+
+            const geometry =
+                event.feature
+                    .getGeometry();
+
+
+            const extent =
+                geometry.getExtent();
+
+
+            const lonLatExtent =
+                transformExtent(
+                    extent,
+                    "EPSG:3857",
+                    "EPSG:4326"
+                );
+
+
+            const west =
+                lonLatExtent[0];
+
+            const south =
+                lonLatExtent[1];
+
+            const east =
+                lonLatExtent[2];
+
+            const north =
+                lonLatExtent[3];
+
+
+            const width =
+                Math.abs(
+                    east - west
+                );
+
+
+            const height =
+                Math.abs(
+                    north - south
+                );
+
+
+            const approximateArea =
+                calculateApproxArea(
+                    west,
+                    south,
+                    east,
+                    north
+                );
+
+
+            document.getElementById(
+                "selectionArea"
+            ).textContent =
+                approximateArea +
+                " km²";
+
+
+            document.getElementById(
+                "selectionInfo"
+            ).classList.add(
+                "visible"
+            );
+
+
+            document.getElementById(
+                "mapInstruction"
+            ).textContent =
+                "Area selected";
+
+
+            document.getElementById(
+                "analyzeAreaBtn"
+            ).disabled =
+                false;
+
+
+            /* Save selection */
+
+            localStorage.setItem(
+
+                "geoseg_selected_bbox",
+
+                JSON.stringify({
+
+                    west:
+                        west,
+
+                    south:
+                        south,
+
+                    east:
+                        east,
+
+                    north:
+                        north
+
+                })
+
+            );
+
+
+            /* Stop drawing */
+
+            map.removeInteraction(
+                drawInteraction
+            );
+
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   SELECT AREA BUTTON
+===================================================== */
+
+document.getElementById(
+    "selectAreaTool"
+).addEventListener(
+    "click",
+    function() {
+
+        startRectangleSelection();
+
+    }
+);
+
+
+
+/* =====================================================
+   RECTANGLE TOOL
+===================================================== */
+
+document.getElementById(
+    "rectangleTool"
+).addEventListener(
+    "click",
+    function() {
+
+        startRectangleSelection();
+
+    }
+);
+
+
+
+/* =====================================================
+   CLEAR SELECTION
+===================================================== */
+
+document.getElementById(
+    "clearTool"
+).addEventListener(
+    "click",
+    function() {
+
+
+        selectionSource.clear();
+
+
+        if (drawInteraction) {
+
+            map.removeInteraction(
+                drawInteraction
+            );
+
+            drawInteraction =
+                null;
+
+        }
+
+
+        localStorage.removeItem(
+            "geoseg_selected_bbox"
+        );
+
+
+        document.getElementById(
+            "selectionInfo"
+        ).classList.remove(
+            "visible"
+        );
+
+
+        document.getElementById(
+            "selectionArea"
+        ).textContent =
+            "—";
+
+
+        document.getElementById(
+            "mapInstruction"
+        ).textContent =
+            "Draw a rectangle to select an area";
+
+
+        document.getElementById(
+            "analyzeAreaBtn"
+        ).disabled =
+            true;
+
+    }
+);
+
+
+
+/* =====================================================
+   LIVE COORDINATES
+===================================================== */
+
+map.on(
+    "pointermove",
+    function(event) {
+
+
+        const coordinate =
+            toLonLat(
+                event.coordinate
+            );
+
+
+        document.getElementById(
+            "longitude"
+        ).textContent =
+            coordinate[0]
+                .toFixed(5) +
+            "°";
+
+
+        document.getElementById(
+            "latitude"
+        ).textContent =
+            coordinate[1]
+                .toFixed(5) +
+            "°";
+
+    }
+);
+
+
+
+/* =====================================================
+   ZOOM DISPLAY
+===================================================== */
+
+map.getView().on(
+    "change:resolution",
+    function() {
+
+        const zoom =
+            map.getView().getZoom();
+
+
+        if (zoom !== undefined) {
+
+            document.getElementById(
+                "zoomLevel"
+            ).textContent =
+                zoom.toFixed(1);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   APPROXIMATE AREA
+===================================================== */
+
+function calculateApproxArea(
+    west,
+    south,
+    east,
+    north
+) {
+
+
+    const lat =
+        (south + north) / 2;
+
+
+    const kmPerDegreeLat =
+        111.32;
+
+
+    const kmPerDegreeLon =
+        111.32 *
+        Math.cos(
+            lat *
+            Math.PI /
+            180
+        );
+
+
+    const width =
+        Math.abs(
+            east - west
+        ) *
+        kmPerDegreeLon;
+
+
+    const height =
+        Math.abs(
+            north - south
+        ) *
+        kmPerDegreeLat;
+
+
+    const area =
+        width *
+        height;
+
+
+    return area.toFixed(2);
+
+}
+
+
+
+/* =====================================================
+   ANALYZE SELECTED AREA
+===================================================== */
+
+document.getElementById(
+    "analyzeAreaBtn"
+).addEventListener(
+    "click",
+    function() {
+
+
+        const bbox =
+            localStorage.getItem(
+                "geoseg_selected_bbox"
+            );
+
+
+        if (!bbox) {
+
+            alert(
+                "Please select an area first."
+            );
+
+            return;
+
+        }
+
+
+        /*
+         * For now we save the selected
+         * geographic area.
+         *
+         * The next stage will use this
+         * bounding box to request the
+         * WMS image for AI analysis.
+         */
+
+        window.location.href =
+            "analysis.html";
+
+    }
+);
+
+
+
+/* =====================================================
+   EXPORT BUTTON
+===================================================== */
+
+document.getElementById(
+    "exportTopButton"
+).addEventListener(
+    "click",
+    function() {
+
+        alert(
+            "Export will become available after AI segmentation."
+        );
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
